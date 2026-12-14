@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Nat.divisors 0 为空，空子集的和是零。对正整数 t，Lean 计数域从零起始仍会排除 n 等于零。",
+      "clause": "divisor-sum-set",
+      "conclusion": "该谓词恰好筛选出可以用互异正因子表示固定 t 的正整数 n，对应原文第 130 页对 A_t 的定义。",
+      "definitions": "Finset 中每个元素至多出现一次。s 是 Nat.divisors n 的子集，Finset.sum 对每个选中的因子恰好加一次。",
+      "dependencies": "Nat.divisors 的取值区间与 Finset 求和的语义足以核对成员资格。固定上游的 DivisorSumSet 第 34 行使用同一条件。",
+      "hypotheses": "Nat.divisors n 从 1 到 n 取能够整除 n 的数。外层 t 大于零，故可作为见证的 s 必有至少一个元素。",
+      "nonvacuity": "对每个正 t，任取 t 的正倍数 n，单元素子集 {t} 就能见证 n 属于 A_t。因此每个 A_t 至少包含所有这些倍数。",
+      "quantifiers": "给定正整数 t 和待判定的自然数 n，存在量词只绑定该 n 的一个因子子集 s。不同 n 可以选用不同的 s。",
+      "scope_and_credit": "集合定义出自 Erdős 第 3 节。Erdős 题录第 859 题及 Formal Conjectures 的集合定义均沿用相同的互异因子条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n 等于 t 时可直接选单元素集合 {n}。当 n 和 t 都等于 1 时，这个表示仍然有效。",
+      "clause": "self-divisor",
+      "conclusion": "两个语言均允许用 n 本身参与求和。Lean 的子集限制将这种表示与使用较小因子的表示一并计入 A_t。",
+      "definitions": "Nat.divisors n 使用从 1 到 n 的闭整数范围，因此只要 n 为正，n 整除自身就使它成为允许选择的元素。",
+      "dependencies": "Mathlib 的 Nat.divisors 定义包含上端 n。固定上游第 34 行从相同的因子集合取子集。",
+      "hypotheses": "正性保证 n 属于自己的 Nat.divisors。选取时仍须满足因子互异，以及这些因子的和等于给定正整数 t。",
+      "nonvacuity": "A_1 包含每个正整数，因为 1 是每个正整数的因子，其中也包括只能选择自身的 n 等于 1。",
+      "quantifiers": "这项许可适用于每个正整数 n。存在的集合 s 可以包含 n，也可以因具体表示而选取 n 的其他因子。",
+      "scope_and_credit": "原论文第 130 页开头将 n 列为最大的因子。第 132 页关于互异真因子的陈述另行限制了可用因子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 等于零只是 atTop 的一个有限前缀点。对足够大的 N，分母为正，开闭上端的差也趋于零。",
+      "clause": "density-limit",
+      "conclusion": "两种计数的分子最多差 1，比例之差至多为 1/N。该误差趋于零，两种定义得到相同的实数自然密度。",
+      "definitions": "Set.ncard 取有限前缀中的元素个数，强制转换为实数后除以实数 N。Tendsto 指定计数比例的极限为 d t。",
+      "dependencies": "原文第 123 页定义自然密度。固定 Formal Conjectures 的 HasDensity 采用默认全集及小于 N 的前缀，该前缀在自然数中恰有 N 个元素。",
+      "hypotheses": "n 小于 N 保证前缀有限。对 N 为正以及 t 为正的情况，Lean 将 0 排除在计数之外，题面计数另可能包含上端 N。",
+      "nonvacuity": "对于每个固定 t，前缀计数值明确且介于零和 N 之间。若极限存在，实数极限的唯一性确定该密度。",
+      "quantifiers": "固定一个 t 后，N 在自然数上趋于无穷。每个 N 对满足表示条件且小于 N 的 n 计数。渐近式另对 t 取极限。",
+      "scope_and_credit": "冻结目标复写了普通自然密度。原文以实数截断时，计数可用其整数部分，分母与整数部分之比趋于 1。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t 等于零时没有逐点密度条件。d 在零处可任意延拓，而自然数 atTop 上的等价关系不受该处取值影响。",
+      "clause": "densities-for-positive-sums",
+      "conclusion": "逐点密度条件提供原问中的密度序列。Erdős 已论证这个序列在正整数上存在，冻结命题将该已知事实一并写出。",
+      "definitions": "d 的每个正下标值是相应密度极限的唯一实数值。同一个 d 出现在逐点极限与最后的渐近比较中。",
+      "dependencies": "周期性给出逐点自然密度的存在，实数极限唯一性固定 d 的正下标值。上游第 57 行对所有正 t 也要求 HasDensity。",
+      "hypotheses": "0 < t 是逐点密度条件的前件。每个表示 t 的正因子均不超过 t，固定 t 时只涉及 1 至 t 中有限多个候选因子。",
+      "nonvacuity": "固定 t 时，是否可表示 t 只取决于 1 至 t 中哪些数整除 n，该信息以这些数的最小公倍数为周期，所以存在确定的密度。",
+      "quantifiers": "存在量词给出一个自然数到实数的函数 d，并对每个正 t 单独约束 d t 为 A_t 的自然密度。这一要求覆盖所有正 t。",
+      "scope_and_credit": "密度存在性归 Erdős 第 130 页。它为正向证明与反向否证提供共同背景，式（33）另问同一密度序列的整体渐近行为。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零系数与零指数均由严格正性排除。参照函数只需在充分大的正整数 t 上用于渐近比较，因此 t 等于 1 的对数为零无碍。",
+      "clause": "uniform-positive-constants",
+      "conclusion": "原问以 Perhaps 提出存在性猜想。证明给出满足整条渐近式的一对正实数，否证排除每一对正实数。",
+      "definitions": "c₃ 是分子的乘法常数，c₄ 是自然对数的实指数。固定上游将同一对参数命名为 c₁ 和 c₂。",
+      "dependencies": "存在量词的位置和严格不等式由 Lean 目标直接给出。论文第 123 页的常数约定及第 130 页式（33）给出数学依据。",
+      "hypotheses": "冻结目标明确要求 0 < c₃ 和 0 < c₄。原文第 123 页将这一类字母约定为正的绝对常数。",
+      "nonvacuity": "乘法常数为正且指数为正，参照函数最终严格为正并趋于零。密度趋于零这一事实本身不足以提供这样的等价关系。",
+      "quantifiers": "两个实常数在密度函数及其内部的全称 t 之前一起存在量化。因此需为所有趋于无穷的 t 提供同一对常数。",
+      "scope_and_credit": "Erdős 原问要求这一存在性判断。原句没有要求列举所有可行常数或预先指定具体数值，固定目标保存了可证可否的完整范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t 等于 0 或 1 只影响有限个取值。相同理由使任何固定的有限段计算都无法单独决定这个 atTop 极限。",
+      "clause": "logarithmic-asymptotic",
+      "conclusion": "比值趋于 1 正是式（33）中的乘因子 1 加趋零量。两种语言均表达点态自然密度序列的对数幂渐近。",
+      "definitions": "Real.log 为自然对数，Real.rpow 给出实指数幂。参照函数最终非零时，IsEquivalent 等价于 d 与参照函数的比值趋于 1。",
+      "dependencies": "Mathlib 的 isEquivalent_iff_tendsto_one 要求参照函数最终非零，正系数与充分大的 t 已保证此前提。固定上游第 58 行采用同一等价关系。",
+      "hypotheses": "对整数 t 至少为 2，自然对数严格为正，正底数的实幂严格为正，再由 c₃ 严格为正知参照函数严格为正。",
+      "nonvacuity": "弱双边界允许有界振荡的乘因子。例如用 2 加负一的 t 次幂作乘因子乘以对数的倒数，仍有弱双边界而无固定对数幂渐近。",
+      "quantifiers": "t 沿自然数全尾趋于无穷。对固定的一对常数，等价关系要求最终控制所有足够大的 t，覆盖每条趋于无穷的子序列。",
+      "scope_and_credit": "Erdős 给出密度存在、衰减和较弱界的背景。固定上游主声明以 sorry 结束，所核材料只支持相同命题及部分结果的归功。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "059a12999f6d847d36b6edd73ed37ddf62cc1d35effa08351942a4d862a88efe",
+  "repository": "lean4human/L4H-20261214-050247-29CC-DistinctDivisorSumDensityHasLogarithmicPowerAsymptotic",
+  "reviewer_operation": "site-review-zO8cY-lUtUGA4BWuVETd_WUc8jGAnXO_1briXSUeUcg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 的首页约定自然密度与正绝对常数。印刷第 130 页定义 A_t 后写出 Perhaps，并在式（33）给出 d_t 等于 c₃ 除以 log(t) 的 c₄ 次幂再乘 1 + o(1)，接着写 but (33) if true may not be quite easy to prove. 数论、因子、研究论文与猜想分类均有据，同一修订将原文标为 original-conjecture 并用 sourceYear 1970 归功 Paul Erdős，Erdős Problems 859 为索引引文。第 130 页在式（33）之前已论证各自然密度存在及衰减，并给出上界、陈述下界。式（33）问的是一个共同正系数与正指数给出的完整比值极限，这些较弱结果未决定该极限。定理 2 针对同一整数的所有因子子集和之间的无碰撞性，式（34）另问极小反例的倒数和，末段的真因子问题令被表示的数与取因子的数相同。固定上游主声明与原问同范围，正文为 sorry，另有较弱界、t 等于零的集合恒等式和正密度变体。已核原件没有提供式（33）的完整证明或否证，原文角色和索引的普通引文登记符合所核证据。Lean 目标的密度存在条件已有独立数学依据，并由极限唯一性固定 d；据此，验证 wishpool_target_prop 或其否定分别回答原问。修订 3 的中英文题面和假设与管理回读相符，指定 KaTeX 0.19.1 严格模式按语言各渲染 11 个题面公式和 7 个假设公式。本站正式目标准入及解答验收取决于题仓 CI 和同次运行的交付回执。 https://users.renyi.hu/~p_erdos/1970-21.pdf#page=8 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/859.lean#L56",
+  "source_digest": "8078a69334bac3dece39b1a85e930820b6d34a62066b08e6f7e931a78be4acb0",
+  "target_id": "proposition"
+}
