@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-050247-29CC-DistinctDivisorSumDensityHasLogarithmicPowerAsymptotic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d46ac75060daca051e6013701c3c193246693a47a7f5fdce7e9005085dff1a54",
+      "source": {
+        "revision": "c787f17476895337afcb0e00dff844ab870775ee",
+        "path": "README.md",
+        "sha256": "8d46a340aa3d1706e21b96d464fc87b330c014949120c93bd1ee9a48093ba731",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 3, printed page 130, equation (33) and the preceding definition of the divisor-sum set.",
+        "prior_credit": "Erdős established the existence of the natural densities and their decay to zero, and stated upper and lower bounds by reciprocal powers of the logarithm. The Formal Conjectures authors recorded a Lean statement of the proposed asymptotic."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $t$, let $A_t$ consist of the positive integers $n$ for which $t$ can be written as a sum of distinct positive divisors of $n$. Let $d_t$ be the natural density of $A_t$, whose existence Erdős established. Do there exist positive real constants $c_3$ and $c_4$, independent of $t$, such that\n$$\nd_t \\sim \\frac{c_3}{(\\log t)^{c_4}}\\qquad (t\\to\\infty)?\n$$",
+          "title": "Erdős Problem 859 on the density of integers with a prescribed sum of distinct divisors",
+          "value": "The target fixes the natural density of the set for every positive integer sum and quantifies one pair of positive constants for the asymptotic law."
+        },
+        "zh": {
+          "statement": "对每个正整数 $t$，记 $A_t$ 为满足下述条件的正整数 $n$ 的集合：$t$ 可以写成 $n$ 的若干互不相同的正因子之和。记 $d_t$ 为 $A_t$ 的自然密度，Erdős 已证明该密度存在。是否存在与 $t$ 无关的正实常数 $c_3$ 和 $c_4$，使得\n$$\nd_t \\sim \\frac{c_3}{(\\log t)^{c_4}}\\qquad (t\\to\\infty)?\n$$",
+          "title": "互异因子之和表示给定整数时的自然密度渐近式（Erdős 第 859 题）",
+          "value": "该命题逐个刻画每个正整数和所对应集合的自然密度，并要求一对统一的正实常数给出渐近式。"
+        }
+      }
+    }
+  }
 }
