@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $t$, let $A_t$ consist of the positive integers $n$ for which $t$ can be written as a sum of distinct positive divisors of $n$.",
+      "id": "divisor-sum-set",
+      "lean_fragment": "∃ s : Finset ℕ, s ⊆ Nat.divisors n ∧ t = Finset.sum s (fun i => i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "求和时可以选用 $n$ 本身作为因子。",
+      "id": "self-divisor",
+      "lean_fragment": "s ⊆ Nat.divisors n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The natural density of $A_t$ is $\\lim_{N\\to\\infty}|A_t\\cap\\{1,\\ldots,N\\}|/N$, with $N$ a positive integer.",
+      "id": "density-limit",
+      "lean_fragment": "Filter.Tendsto\n        (fun N : ℕ =>\n          (Set.ncard {n : ℕ | n < N ∧\n            ∃ s : Finset ℕ, s ⊆ Nat.divisors n ∧ t = Finset.sum s (fun i => i)} : ℝ) /\n            (N : ℝ))\n        Filter.atTop (nhds (d t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $t$，记 $A_t$ 为满足下述条件的正整数 $n$ 的集合：$t$ 可以写成 $n$ 的若干互不相同的正因子之和。记 $d_t$ 为 $A_t$ 的自然密度，Erdős 已证明该密度存在。",
+      "id": "densities-for-positive-sums",
+      "lean_fragment": "∃ d : ℕ → ℝ,\n    (∀ t : ℕ, 0 < t →\n      Filter.Tendsto",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在与 $t$ 无关的正实常数 $c_3$ 和 $c_4$，使得",
+      "id": "uniform-positive-constants",
+      "lean_fragment": "∃ c₃ c₄ : ℝ, 0 < c₃ ∧ 0 < c₄ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nd_t \\sim \\frac{c_3}{(\\log t)^{c_4}}\\qquad (t\\to\\infty)?\n$$",
+      "id": "logarithmic-asymptotic",
+      "lean_fragment": "Asymptotics.IsEquivalent Filter.atTop d\n      (fun t : ℕ => c₃ / Real.rpow (Real.log (t : ℝ)) c₄)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0992affb81cb57821bcc70c025108cbb0d052627",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition specifies the natural density for each positive prescribed sum and asks whether a single pair of positive real constants gives the asymptotic law.",
+      "credit": "Paul Erdős posed the conjecture in 1970, established the densities and their decay, and stated reciprocal logarithmic power bounds. T. F. Bloom catalogues it as Problem 859. The Formal Conjectures authors recorded its Lean statement.",
+      "motivation": "Erdős asked whether the density of integers whose distinct divisors add to a prescribed sum has one asymptotic law governed by a power of the logarithm.",
+      "statement": "For each positive integer $t$, let $A_t$ consist of the positive integers $n$ for which $t$ can be written as a sum of distinct positive divisors of $n$. Let $d_t$ be the natural density of $A_t$, whose existence Erdős established. Do there exist positive real constants $c_3$ and $c_4$, independent of $t$, such that\n$$\nd_t \\sim \\frac{c_3}{(\\log t)^{c_4}}\\qquad (t\\to\\infty)?\n$$",
+      "title": "Erdős Problem 859 on the density of integers with a prescribed sum of distinct divisors"
+    },
+    "zh": {
+      "contribution": "冻结目标逐个确定正整数和所对应的自然密度，并把渐近式中的两个常数约束为与指定因子和无关的正实数。",
+      "credit": "Paul Erdős 于 1970 年提出猜想，论证了密度存在且趋于零，并陈述了对数幂上下界。T. F. Bloom 将其编为第 859 题。Formal Conjectures 作者记录了对应的 Lean 命题。",
+      "motivation": "Erdős 询问，随着指定的因子和增大，能够用互异因子凑出这个和的整数，其自然密度是否遵循统一的对数幂渐近式。",
+      "statement": "对每个正整数 $t$，记 $A_t$ 为满足下述条件的正整数 $n$ 的集合：$t$ 可以写成 $n$ 的若干互不相同的正因子之和。记 $d_t$ 为 $A_t$ 的自然密度，Erdős 已证明该密度存在。是否存在与 $t$ 无关的正实常数 $c_3$ 和 $c_4$，使得\n$$\nd_t \\sim \\frac{c_3}{(\\log t)^{c_4}}\\qquad (t\\to\\infty)?\n$$",
+      "title": "互异因子之和表示给定整数时的自然密度渐近式（Erdős 第 859 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-050247-29CC-DistinctDivisorSumDensityHasLogarithmicPowerAsymptotic",
+  "review_scope": {
+    "boundary_cases": "t 为零时可以任意延拓密度函数。t 为一时密度是 1，而对数为零的参照值无碍大 t 比较。N 为零不进入自然数 atTop 的充分大部分。",
+    "correspondence": {
+      "conclusion": "实际密度序列沿正整数 t 趋于无穷时，与两正实常数给出的对数幂参照函数之比趋于 1。",
+      "correspondence": "中英题面的符号、分子常数、分母指数和两种极限均与 Lean 对应。计数的端点差至多 1，参照函数最终严格为正，因而密度和渐近等价的两种写法分别等价。",
+      "definitions": "A_t 以互异正因子的有限和定义，允许选取 n 本身。d_t 取固定 t 的前缀比例极限。自然对数的实幂出现在渐近参照序列。",
+      "hypotheses": "t 与密度的截断参数 N 分别为正整数。两个正实常数在 t 的极限之外量化。Lean 以有限集合约束因子互异。",
+      "reviewer": "site-review-zO8cY-lUtUGA4BWuVETd_WUc8jGAnXO_1briXSUeUcg",
+      "scope": "冻结正命题对应式（33）的肯定答复，同一命题的否定对应否定答复。第 130 页后文的性质 P、下一页式（34）与真因子结论各有独立命题。",
+      "source_statement": "Paul Erdős 的 1970 年论文第 3 节印刷页第 130 页先定义 A_t，继而用 Perhaps 提出式（33），询问自然密度是否具有指定形状的渐近式。"
+    },
+    "dependencies": "Lean 目标只导入 Mathlib。核对依赖于 Nat.divisors、Set.ncard、Tendsto、Real.log、Real.rpow 和 IsEquivalent 的数学语义。固定 Formal Conjectures 源码提供对照。",
+    "domains": "n、t 与 N 的计数域为自然数。t 为正时 n 的谓词自动排除零。d_t、两个常数和计数比例属于实数。",
+    "nonvacuity": "每个 A_t 至少含 t 的全部正倍数。对固定 t，表示条件只依赖不大于 t 的因子，给出周期性和唯一的密度值。剩余问题是这一实际序列的渐近等价。",
+    "preparer": "site-publication-0992affb81cb57821bcc70c025108cbb0d052627",
+    "reviewer": "site-review-zO8cY-lUtUGA4BWuVETd_WUc8jGAnXO_1briXSUeUcg",
+    "source_sha256": "8078a69334bac3dece39b1a85e930820b6d34a62066b08e6f7e931a78be4acb0",
+    "target_digest": "d46ac75060daca051e6013701c3c193246693a47a7f5fdce7e9005085dff1a54"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 3, printed page 130, equation (33) and the preceding definition of the divisor-sum set.",
+    "path": "README.md",
+    "prior_credit": "Erdős established the existence of the natural densities and their decay to zero, and stated upper and lower bounds by reciprocal powers of the logarithm. The Formal Conjectures authors recorded a Lean statement of the proposed asymptotic.",
+    "revision": "0992affb81cb57821bcc70c025108cbb0d052627",
+    "sha256": "8078a69334bac3dece39b1a85e930820b6d34a62066b08e6f7e931a78be4acb0"
+  },
+  "source_digest": "8078a69334bac3dece39b1a85e930820b6d34a62066b08e6f7e931a78be4acb0",
+  "sources": {
+    "README.md": {
+      "sha256": "8078a69334bac3dece39b1a85e930820b6d34a62066b08e6f7e931a78be4acb0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ c₃ c₄ : ℝ, 0 < c₃ ∧ 0 < c₄ ∧\n  ∃ d : ℕ → ℝ,\n    (∀ t : ℕ, 0 < t →\n      Filter.Tendsto\n        (fun N : ℕ =>\n          (Set.ncard {n : ℕ | n < N ∧\n            ∃ s : Finset ℕ, s ⊆ Nat.divisors n ∧ t = Finset.sum s (fun i => i)} : ℝ) /\n            (N : ℝ))\n        Filter.atTop (nhds (d t))) ∧\n    Asymptotics.IsEquivalent Filter.atTop d\n      (fun t : ℕ => c₃ / Real.rpow (Real.log (t : ℝ)) c₄)\n)\n",
+    "state": "preparing",
+    "target_digest": "d46ac75060daca051e6013701c3c193246693a47a7f5fdce7e9005085dff1a54"
+  },
+  "target_id": "proposition"
+}
